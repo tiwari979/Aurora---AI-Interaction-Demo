@@ -1,0 +1,22 @@
+{
+  "name": "aurora-ai-demo",
+  "version": "1.1.0",
+  "description": "Interactive AI simulation with two response modes",
+  "main": "index.html",
+  "scripts": {
+    "start": "live-server --port=3000 --open=index.html",
+    "dev": "live-server --port=3000 --watch=index.html,style.css,script.js,responses.js"
+  },
+  "keywords": [
+    "ai",
+    "demo",
+    "interactive",
+    "simulation",
+    "javascript"
+  ],
+  "author": "Aurora AI Project",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}

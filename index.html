@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora - AI Interaction Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- Header -->
+        <header class="text-center mb-12 fade-in">
+            <h1 class="text-5xl font-bold text-gray-800 mb-4">
+                <span class="gradient-bg text-transparent bg-clip-text">Aurora</span>
+            </h1>
+            <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                An interactive AI simulation with 50+ predefined questions across multiple domains
+            </p>
+        </header>
+        
+        <!-- Main Content -->
+        <main class="flex flex-col lg:flex-row gap-8">
+            <!-- Control Panel -->
+            <div class="lg:w-1/3">
+                <div class="bg-white rounded-2xl shadow-lg p-6 mb-6 fade-in" style="animation-delay: 0.1s">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">AI Response Mode</h2>
+                    
+                    <!-- Mode Toggle -->
+                    <div class="mb-8">
+                        <div class="flex items-center justify-between bg-gray-100 p-1 rounded-xl mb-6">
+                            <button id="instantModeBtn" class="mode-toggle flex-1 py-3 px-4 rounded-lg font-medium transition-all duration-300">
+                                <i class="fas fa-bolt mr-2"></i> Instant Mode
+                            </button>
+                            <button id="thinkingModeBtn" class="mode-toggle flex-1 py-3 px-4 rounded-lg font-medium transition-all duration-300">
+                                <i class="fas fa-brain mr-2"></i> Thinking Mode
+                            </button>
+                        </div>
+                        
+                        <!-- Mode Indicator -->
+                        <div class="mode-indicator bg-gradient-to-r from-blue-50 to-purple-50 border border-blue-100 rounded-xl p-4 mb-6">
+                            <div class="flex items-center mb-2">
+                                <div id="modeIcon" class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center mr-3">
+                                    <i id="modeIconSymbol" class="fas fa-bolt text-white"></i>
+                                </div>
+                                <div>
+                                    <h3 id="modeTitle" class="font-bold text-gray-800">Instant Mode</h3>
+                                    <p id="modeDescription" class="text-sm text-gray-600">AI responds immediately with quick answers</p>
+                                </div>
+                            </div>
+                            <div class="mt-3 pt-3 border-t border-blue-100">
+                                <div class="flex items-center text-sm">
+                                    <div class="w-2 h-2 rounded-full bg-green-500 mr-2"></div>
+                                    <span id="modeStatus" class="text-gray-700">Ready for immediate responses</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Question Categories -->
+                    <div class="mb-6">
+                        <h3 class="font-bold text-gray-800 mb-3">Question Categories</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <button data-category="ai" class="category-badge px-3 py-2 bg-blue-100 hover:bg-blue-200 text-blue-700 text-sm rounded-lg transition-all">
+                                <i class="fas fa-microchip mr-1"></i> AI & Tech
+                            </button>
+                            <button data-category="science" class="category-badge px-3 py-2 bg-green-100 hover:bg-green-200 text-green-700 text-sm rounded-lg transition-all">
+                                <i class="fas fa-flask mr-1"></i> Science
+                            </button>
+                            <button data-category="nature" class="category-badge px-3 py-2 bg-purple-100 hover:bg-purple-200 text-purple-700 text-sm rounded-lg transition-all">
+                                <i class="fas fa-globe mr-1"></i> Nature
+                            </button>
+                            <button data-category="philosophy" class="category-badge px-3 py-2 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 text-sm rounded-lg transition-all">
+                                <i class="fas fa-user mr-1"></i> Philosophy
+                            </button>
+                            <button data-category="space" class="category-badge px-3 py-2 bg-red-100 hover:bg-red-200 text-red-700 text-sm rounded-lg transition-all">
+                                <i class="fas fa-space-shuttle mr-1"></i> Space
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Instructions -->
+                    <div class="mb-6">
+                        <h3 class="font-bold text-gray-800 mb-3">How to use Aurora</h3>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-2 mt-0.5"></i>
+                                <span>Type your question in the input below</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-exchange-alt text-blue-500 mr-2 mt-0.5"></i>
+                                <span>Switch between Instant and Thinking modes anytime</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-comment-alt text-purple-500 mr-2 mt-0.5"></i>
+                                <span>Observe different AI behaviors based on selected mode</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-database text-gray-500 mr-2 mt-0.5"></i>
+                                <span>50+ predefined questions across multiple domains</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Voice Input Toggle -->
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center mr-3">
+                                <i class="fas fa-microphone text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-gray-800">Voice Input</h4>
+                                <p class="text-xs text-gray-500">Web Speech API simulation</p>
+                            </div>
+                        </div>
+                        <button id="voiceToggle" class="w-12 h-6 bg-gray-300 rounded-full relative">
+                            <div id="voiceToggleCircle" class="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform duration-300"></div>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- System Info -->
+                <div class="bg-white rounded-2xl shadow-lg p-6 fade-in" style="animation-delay: 0.2s">
+                    <h3 class="font-bold text-gray-800 mb-3">System Information</h3>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">AI Simulation</span>
+                            <span class="font-medium text-gray-800">Aurora v1.1</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Predefined Questions</span>
+                            <span class="font-medium text-gray-800">50+ across 5 domains</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Processing</span>
+                            <span class="font-medium text-gray-800">Client-side only</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Current Mode</span>
+                            <span id="currentModeLabel" class="font-medium text-blue-600">Instant</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Chat Interface -->
+            <div class="lg:w-2/3">
+                <div class="bg-white rounded-2xl shadow-lg h-full flex flex-col fade-in" style="animation-delay: 0.3s">
+                    <!-- Chat Header -->
+                    <div class="border-b border-gray-200 p-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full gradient-bg flex items-center justify-center mr-4">
+                                <i class="fas fa-robot text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-xl font-bold text-gray-800">Aurora AI</h2>
+                                <p class="text-gray-600">Ask me anything in instant or thinking mode</p>
+                            </div>
+                            <div class="ml-auto">
+                                <button id="clearChatBtn" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg font-medium transition-colors">
+                                    <i class="fas fa-trash-alt mr-2"></i> Clear Chat
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Chat Messages Container -->
+                    <div id="chatContainer" class="flex-1 p-6 overflow-y-auto max-h-[500px]">
+                        <!-- Welcome message will be added by JavaScript -->
+                    </div>
+                    
+                    <!-- Input Area -->
+                    <div class="border-t border-gray-200 p-6">
+                        <!-- Thinking Indicator (Hidden by default) -->
+                        <div id="thinkingIndicator" class="hidden mb-4 ml-2">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center mr-3 flex-shrink-0">
+                                    <i class="fas fa-brain text-white text-sm"></i>
+                                </div>
+                                <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-4">
+                                    <div class="flex items-center">
+                                        <div class="typing-indicator"></div>
+                                        <div class="typing-indicator"></div>
+                                        <div class="typing-indicator"></div>
+                                        <span class="text-gray-700 ml-2 font-medium">Processing your question...</span>
+                                    </div>
+                                    <div id="thinkingSteps" class="text-sm text-gray-600 mt-2 space-y-1">
+                                        <!-- Thinking steps will be inserted here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Input Form -->
+                        <form id="messageForm" class="flex">
+                            <div class="flex-1 relative">
+                                <input 
+                                    type="text" 
+                                    id="messageInput" 
+                                    placeholder="Type your message here..." 
+                                    class="w-full p-4 pr-12 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                    autocomplete="off"
+                                >
+                                <button type="button" id="voiceInputBtn" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-blue-600">
+                                    <i class="fas fa-microphone"></i>
+                                </button>
+                            </div>
+                            <button type="submit" id="sendBtn" class="ml-4 px-6 py-4 gradient-bg text-white font-medium rounded-2xl hover:opacity-90 transition-opacity">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </form>
+                        
+                        <!-- Example Questions -->
+                        <div class="mt-4">
+                            <p class="text-gray-500 text-sm mb-2">Try these questions:</p>
+                            <div class="flex flex-wrap gap-2">
+                                <button class="example-question px-3 py-2 bg-blue-100 hover:bg-blue-200 text-blue-700 text-sm rounded-lg transition-colors">
+                                    What is deep learning?
+                                </button>
+                                <button class="example-question px-3 py-2 bg-green-100 hover:bg-green-200 text-green-700 text-sm rounded-lg transition-colors">
+                                    Explain photosynthesis
+                                </button>
+                                <button class="example-question px-3 py-2 bg-purple-100 hover:bg-purple-200 text-purple-700 text-sm rounded-lg transition-colors">
+                                    What is consciousness?
+                                </button>
+                                <button class="example-question px-3 py-2 bg-red-100 hover:bg-red-200 text-red-700 text-sm rounded-lg transition-colors">
+                                    How do black holes form?
+                                </button>
+                                <button class="example-question px-3 py-2 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 text-sm rounded-lg transition-colors">
+                                    What is ethical AI?
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="text-center mt-12 text-gray-500 text-sm fade-in" style="animation-delay: 0.4s">
+            <p>Aurora AI Simulation • 50+ predefined questions • Client-side interactive demo</p>
+            <p class="mt-1">This application simulates AI behavior and does not perform real model inference.</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="responses.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
